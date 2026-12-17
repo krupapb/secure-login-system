@@ -1,0 +1,24 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache and test files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Flask instance folder (contains local SQLite database)
+instance/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard &middot; Secure Login System{% endblock %}
+
+{% block content %}
+<section class="dashboard-card">
+  <div class="dashboard-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="subtitle">You are signed in to a protected route.</p>
+    </div>
+    <span class="badge">Authenticated</span>
+  </div>
+
+  <div class="profile-grid">
+    <div class="profile-item">
+      <span class="label">User ID</span>
+      <span class="value">#{{ user['id'] }}</span>
+    </div>
+    <div class="profile-item">
+      <span class="label">Username</span>
+      <span class="value">{{ user['username'] }}</span>
+    </div>
+    <div class="profile-item">
+      <span class="label">Email</span>
+      <span class="value">{{ user['email'] }}</span>
+    </div>
+    <div class="profile-item">
+      <span class="label">Member Since</span>
+      <span class="value">{{ user['created_at'] }}</span>
+    </div>
+  </div>
+
+  <div class="dashboard-actions">
+    <form action="{{ url_for('logout') }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <button type="submit" class="btn btn-danger">Log Out</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

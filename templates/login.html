@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Login &middot; Secure Login System{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+  <h1>Welcome Back</h1>
+  <p class="subtitle">Log in with your username or email address.</p>
+
+  <form method="POST" action="{{ url_for('login') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+
+    <div class="form-group">
+      <label for="identifier">Username or Email</label>
+      <input
+        type="text"
+        id="identifier"
+        name="identifier"
+        value="{{ identifier or '' }}"
+        required
+        autocomplete="username"
+        placeholder="jane_doe or you@example.com"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          autocomplete="current-password"
+          placeholder="Enter your password"
+        />
+        <button type="button" class="toggle-password" data-target="password">Show</button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+  </form>
+
+  <p class="auth-footer">
+    Don't have an account? <a href="{{ url_for('register') }}">Register now</a>.
+  </p>
+</section>
+{% endblock %}
